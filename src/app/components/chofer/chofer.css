@@ -1,0 +1,92 @@
+.btn-sm {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: transform 0.2s;
+}
+
+.btn-sm:hover {
+    transform: scale(1.05);
+}
+
+.btn-warning {
+    background: #ffc107;
+    border: none;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background: #ffb300;
+}
+
+.btn-danger {
+    background: #c62828;
+    border: none;
+}
+
+.btn-danger:hover {
+    background: #b71c1c;
+}
+
+/* Badges de estado */
+.badge {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.bg-info {
+    background: #0066cc !important;
+}
+
+.badge.bg-warning {
+    background: #ff9800 !important;
+    color: #000 !important;
+}
+
+.badge.bg-success {
+    background: #4caf50 !important;
+}
+
+.badge.bg-primary {
+    background: #0066cc !important;
+}
+
+/* Mensaje cuando no hay datos */
+.text-center.text-muted.py-4 {
+    color: #999 !important;
+    font-size: 15px;
+    padding: 40px 20px !important;
+}
+
+/* ============================================ */
+/* 3. CSS: UBIGEO (CON JERARQUÍA) */
+/* Archivo: ubigeo.css */
+/* ============================================ */
+
+/* Badges de tipo de ubigeo */
+.badge.bg-primary {
+    background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%) !important;
+}
+
+.badge.bg-info {
+    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%) !important;
+}
+
+.badge.bg-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+}
+
+/* Alert de información */
+.alert-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-info i {
+    font-size: 18px;
+}

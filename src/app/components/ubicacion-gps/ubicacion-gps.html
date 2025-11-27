@@ -1,0 +1,109 @@
+<app-header></app-header>
+<div class="container">
+    <h1>Ubicaciones GPS</h1>
+    <hr>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Listado de Ubicaciones GPS</h3>
+        <button class="btn btn-primary" (click)="abrirNuevo()">Nueva Ubicación</button>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Distrito</th>
+                <th>Coordenadas</th>
+                <th>Ubicación</th>
+                <th>Servicio Vehículo</th>
+                <th>Detalle Servicio</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let ug of ubicacionesGPS; let i=index">
+                <td>{{i+1}}</td>
+                <td>{{ug.distrito}}</td>
+                <td>
+                    <a [href]="'https://maps.google.com/?q=' + ug.cordenadas" target="_blank" class="text-decoration-none">
+                        {{ug.cordenadas}} <i class="bi bi-geo-alt-fill"></i>
+                    </a>
+                </td>
+                <td>{{ug.ubicacion}}</td>
+                <td>{{ug.idservicioVehiculo}}</td>
+                <td>{{ug.iddetalleServicio || 'N/A'}}</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(ug)">Editar</button>
+                    <button class="btn btn-sm btn-danger" (click)="eliminar(ug.idubicacionGps!)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div #modal class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{tituloModal}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="form">
+                    <div class="mb-3">
+                        <label class="form-label">Distrito</label>
+                        <input class="form-control" formControlName="distrito"/>
+                        <div *ngIf="form.get('distrito')?.invalid && form.get('distrito')?.touched" class="text-danger small">
+                            Distrito es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Coordenadas</label>
+                        <input class="form-control" formControlName="cordenadas" placeholder="Ej: -12.0464,-77.0428"/>
+                        <small class="form-text text-muted">Formato: latitud,longitud (sin espacios)</small>
+                        <div *ngIf="form.get('cordenadas')?.invalid && form.get('cordenadas')?.touched" class="text-danger small">
+                            Formato inválido. Use: latitud,longitud (Ej: -12.0464,-77.0428)
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Ubicación / Dirección</label>
+                        <input class="form-control" formControlName="ubicacion" placeholder="Dirección completa"/>
+                        <div *ngIf="form.get('ubicacion')?.invalid && form.get('ubicacion')?.touched" class="text-danger small">
+                            Ubicación es requerida
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Servicio Vehículo</label>
+                        <select class="form-select" formControlName="idservicioVehiculo">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let sv of servicioVehiculos" [ngValue]="sv.idservicioVehiculo">
+                                ID: {{sv.idservicioVehiculo}} - Servicio: {{sv.idservicio}} - Vehículo: {{sv.idvehiculo}}
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idservicioVehiculo')?.invalid && form.get('idservicioVehiculo')?.touched" class="text-danger small">
+                            Servicio Vehículo es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Detalle Servicio (Opcional)</label>
+                        <select class="form-select" formControlName="iddetalleServicio">
+                            <option [ngValue]="null">Ninguno</option>
+                            <option *ngFor="let ds of detalleServicios" [ngValue]="ds.iddetalleServicio">
+                                ID: {{ds.iddetalleServicio}} - Servicio: {{ds.idservicioVehiculos}}
+                            </option>
+                        </select>
+                        <small class="form-text text-muted">Este campo es opcional</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="form.invalid">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

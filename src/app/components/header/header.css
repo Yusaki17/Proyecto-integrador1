@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0066cc 0%, #0052a3 100%);
+    position: fixed;
+    left: 0;
+    top: 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    overflow-y: auto;
+}
+
+.sidebar-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.logo {
+    width: 90px;
+    height: 60px;
+    background: white;
+    border: 2px solid #0066cc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e74c3c;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo::after {
+    content: 'RLT';
+    position: absolute;
+    font-weight: bold;
+    color: #0066cc;
+    font-size: 14px;
+}
+
+.header-text {
+    flex: 1;
+}
+
+.header-text h1 {
+    color: #0066cc;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.header-text p {
+    color: #666;
+    font-size: 13px;
+}
+
+.menu-item {
+    background: #c62828;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.menu-item:hover {
+    background: #b71c1c;
+}
+
+.menu-item.expandable {
+    background: #0052a3;
+    position: relative;
+}
+
+.menu-item.expandable::after {
+    content: '▼';
+    position: absolute;
+    right: 20px;
+    font-size: 10px;
+}
+
+.submenu-item {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    padding: 10px 20px 10px 35px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.submenu-item:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+}
+
+.icon-home::before {
+    content: '🏠';
+}
+
+.icon-doc::before {
+    content: '📄';
+}
+
+.icon-upload::before {
+    content: '📤';
+}
+
+.icon-list::before {
+    content: '📋';
+}
+
+.spacer {
+    flex: 1;
+}
+
+.settings-section {
+    margin-top: auto;
+}
+
+.settings-item {
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.settings-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.icon-settings::before {
+    content: '⚙️';
+}
+
+.icon-help::before {
+    content: '🎧';
+}
+
+.user-profile {
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.user-role {
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #00a8ff 0%, #0066cc 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.main-content {
+    margin-left: 280px;
+    flex: 1;
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* Estilos para el header superior */
+.top-header {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.back-button {
+    background: rgb(34, 109, 167);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.back-button:hover {
+    background: rgba(243, 4, 4, 0.821);
+}
+
+.arrow-back {
+    color: rgb(250, 250, 250);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.header-info h1 {
+    color: rgb(13, 13, 13);
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.header-info p {
+    color: rgba(147, 143, 143, 0.9);
+    font-size: 14px;
+}
+
+.content-area {
+    padding: 30px;
+}
+
+.content-area p {
+    color: #666;
+    line-height: 1.6;
+}

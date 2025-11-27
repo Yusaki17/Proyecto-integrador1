@@ -1,0 +1,116 @@
+<app-header></app-header>
+<div class="container">
+    <h1>Asignación de Vehículos</h1>
+    <hr>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Vehículos Asignados a Servicios</h3>
+        <button class="btn btn-primary" (click)="abrirNuevo()">Nueva Asignación</button>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Servicio</th>
+                <th>Vehículo</th>
+                <th>Chofer</th>
+                <th>Almacén</th>
+                <th>M³ a Recoger</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let sv of servicioVehiculos; let i=index">
+                <td>{{i+1}}</td>
+                <td>{{sv.idservicio}}</td>
+                <td>{{sv.idvehiculo}}</td>
+                <td>{{sv.idchofer}}</td>
+                <td>{{sv.idalmacen}}</td>
+                <td>{{sv.m3Arecoger | number:'1.2-2'}} m³</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(sv)">Editar</button>
+                    <button class="btn btn-sm btn-danger" (click)="eliminar(sv.idservicioVehiculo!)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div #modal class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{tituloModal}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="form">
+                    <div class="mb-3">
+                        <label class="form-label">Servicio</label>
+                        <select class="form-select" formControlName="idservicio">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let s of servicios" [ngValue]="s.idservicio">
+                                Servicio #{{s.idservicio}} - {{s.fecha | date:'dd/MM/yyyy'}} - Cliente: {{s.idcliente}}
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idservicio')?.invalid && form.get('idservicio')?.touched" class="text-danger small">
+                            Servicio es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Vehículo</label>
+                        <select class="form-select" formControlName="idvehiculo">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let v of vehiculos" [ngValue]="v.idvehiculo">
+                                {{v.placa}} - {{v.marca}} {{v.modelo}}
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idvehiculo')?.invalid && form.get('idvehiculo')?.touched" class="text-danger small">
+                            Vehículo es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Chofer</label>
+                        <select class="form-select" formControlName="idchofer">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let ch of choferes" [ngValue]="ch.idchofer">
+                                {{ch.idpersona}} - Licencia: {{ch.licencia}}
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idchofer')?.invalid && form.get('idchofer')?.touched" class="text-danger small">
+                            Chofer es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Almacén</label>
+                        <select class="form-select" formControlName="idalmacen">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let a of almacenes" [ngValue]="a.idalmacen">
+                                {{a.nombre}} - {{a.direccion}}
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idalmacen')?.invalid && form.get('idalmacen')?.touched" class="text-danger small">
+                            Almacén es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">M³ a Recoger</label>
+                        <input type="number" class="form-control" formControlName="m3Arecoger" step="0.01" min="0.01" placeholder="0.00"/>
+                        <div *ngIf="form.get('m3Arecoger')?.invalid && form.get('m3Arecoger')?.touched" class="text-danger small">
+                            Debe ser mayor a 0
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="form.invalid">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

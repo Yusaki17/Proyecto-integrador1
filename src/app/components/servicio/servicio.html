@@ -1,0 +1,111 @@
+<app-header></app-header>
+<div class="container">
+    <h1>Servicios</h1>
+    <hr>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Listado de Servicios</h3>
+        <button class="btn btn-primary" (click)="abrirNuevo()">Nuevo</button>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Usuario</th>
+                <th>Fecha</th>
+                <th>Total M³</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let s of servicios; let i=index">
+                <td>{{i+1}}</td>
+                <td>{{s.idcliente}}</td>
+                <td>{{s.idusuario}}</td>
+                <td>{{s.fecha | date:'dd/MM/yyyy'}}</td>
+                <td>{{s.totalM3 | number:'1.2-2'}} m³</td>
+                <td>{{s.idestado}}</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(s)">Editar</button>
+                    <button class="btn btn-sm btn-danger" (click)="eliminar(s.idservicio!)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div #modal class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{tituloModal}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="form">
+                    <div class="mb-3">
+                        <label class="form-label">Cliente</label>
+                        <select class="form-select" formControlName="idcliente">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let c of clientes" [ngValue]="c.idcliente">
+                                {{c.razonSocial}} - {{c.ruc}}
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idcliente')?.invalid && form.get('idcliente')?.touched" class="text-danger small">
+                            Cliente es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Usuario</label>
+                        <select class="form-select" formControlName="idusuario">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let u of usuarios" [ngValue]="u.idusuario">
+                                {{u.nombre}} 
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idusuario')?.invalid && form.get('idusuario')?.touched" class="text-danger small">
+                            Usuario es requerido
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" class="form-control" formControlName="fecha"/>
+                        <div *ngIf="form.get('fecha')?.invalid && form.get('fecha')?.touched" class="text-danger small">
+                            Fecha es requerida
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Total M³</label>
+                        <input type="number" class="form-control" formControlName="totalM3" step="0.01" min="0.01" placeholder="0.00"/>
+                        <div *ngIf="form.get('totalM3')?.invalid && form.get('totalM3')?.touched" class="text-danger small">
+                            Debe ser mayor a 0
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" formControlName="idestado">
+                            <option [ngValue]="null">Seleccione...</option>
+                            <option *ngFor="let e of estados" [ngValue]="e.idestado">
+                                {{e.nombre}}
+                            </option>
+                        </select>
+                        <div *ngIf="form.get('idestado')?.invalid && form.get('idestado')?.touched" class="text-danger small">
+                            Estado es requerido
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="form.invalid">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+<app-header></app-header>
+<div class="container">
+    <h1>Personas</h1>
+    <hr>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Listado de Personas</h3>
+        <button class="btn btn-primary" (click)="abrirNuevo()">Nuevo</button>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>DNI</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of personas; let i=index">
+                <td>{{i+1}}</td>
+                <td>{{p.dni}}</td>
+                <td>{{p.nombre}}</td>
+                <td>{{p.apellido}}</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(p)">Editar</button>
+                    <button class="btn btn-sm btn-danger" (click)="eliminar(p.idpersona!)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div #modal class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{tituloModal}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="form">
+                    <div class="mb-3">
+                        <label class="form-label">DNI</label>
+                        <input class="form-control" formControlName="dni" maxlength="8" placeholder="8 dígitos"/>
+                        <div *ngIf="form.get('dni')?.invalid && form.get('dni')?.touched" class="text-danger small">
+                            DNI debe tener 8 dígitos
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input class="form-control" formControlName="nombre"/>
+                        <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="text-danger small">
+                            Mínimo 2 caracteres
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Apellido</label>
+                        <input class="form-control" formControlName="apellido"/>
+                        <div *ngIf="form.get('apellido')?.invalid && form.get('apellido')?.touched" class="text-danger small">
+                            Mínimo 2 caracteres
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="form.invalid">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

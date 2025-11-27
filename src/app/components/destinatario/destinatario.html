@@ -1,0 +1,126 @@
+<app-header></app-header>
+
+<div class="container">
+    <h1>Destinatarios</h1>
+    <hr>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Gestión de Destinatarios</h3>
+        <button class="btn btn-primary" (click)="abrirNuevo()">
+            <i class="bi bi-plus-circle"></i> Nuevo
+        </button>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Código</th>
+                <th>Contacto</th>
+                <th>Dirección</th>
+                <th>Teléfono</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let d of destinatarios; let i=index">
+                <td>{{i+1}}</td>
+                <td>{{d.codigoDestinatario}}</td>
+                <td>{{d.contacto}}</td>
+                <td>{{d.direccion}}</td>
+                <td>{{d.telefono}}</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(d)">
+                        <i class="bi bi-pencil"></i> Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" (click)="eliminar(d.iddestino!)">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div *ngIf="destinatarios.length === 0" class="alert alert-info">
+        No hay destinatarios registrados. Haz clic en "Nuevo" para agregar uno.
+    </div>
+</div>
+
+<!-- Modal -->
+<div #modal class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{tituloModal}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="form">
+                    <div class="mb-3">
+                        <label class="form-label">Código de Destinatario <span class="text-danger">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            formControlName="codigoDestinatario"
+                            [class.is-invalid]="form.get('codigoDestinatario')?.invalid && form.get('codigoDestinatario')?.touched"
+                            placeholder="Ej: DEST001"
+                            maxlength="10"
+                        />
+                        <div class="invalid-feedback">El código es requerido (máx. 10 caracteres).</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Contacto <span class="text-danger">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            formControlName="contacto"
+                            [class.is-invalid]="form.get('contacto')?.invalid && form.get('contacto')?.touched"
+                            placeholder="Ej: María González"
+                        />
+                        <div class="invalid-feedback">El contacto es requerido.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Dirección <span class="text-danger">*</span></label>
+                        <textarea 
+                            class="form-control" 
+                            formControlName="direccion"
+                            [class.is-invalid]="form.get('direccion')?.invalid && form.get('direccion')?.touched"
+                            rows="2"
+                            placeholder="Ej: Av. Los Rosales 456, Miraflores"
+                        ></textarea>
+                        <div class="invalid-feedback">La dirección es requerida.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono <span class="text-danger">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            formControlName="telefono"
+                            [class.is-invalid]="form.get('telefono')?.invalid && form.get('telefono')?.touched"
+                            placeholder="Ej: 987654321"
+                            maxlength="15"
+                        />
+                        <div class="invalid-feedback" *ngIf="form.get('telefono')?.invalid && form.get('telefono')?.touched">
+                            El teléfono debe tener entre 7 y 15 dígitos.
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </button>
+                <button 
+                    type="button" 
+                    class="btn btn-primary" 
+                    (click)="guardar()" 
+                    [disabled]="form.invalid"
+                >
+                    <i class="bi bi-save"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

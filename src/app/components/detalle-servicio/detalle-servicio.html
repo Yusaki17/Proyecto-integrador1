@@ -1,0 +1,127 @@
+<app-header></app-header>
+
+<div class="container mt-3">
+  <h1>Detalle de Servicios</h1>
+  <hr>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <button class="btn btn-primary" (click)="abrirNuevo()">Nuevo</button>
+  </div>
+
+  <table class="table table-hover table-bordered">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Destino</th>
+        <th>Servicio Vehículo</th>
+        <th>Ventana Inicio</th>
+        <th>Ventana Fin</th>
+        <th>M³ Distribuidos</th>
+        <th>Estado</th>
+        <th>Ubigeo</th>
+        <th class="text-end">Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of detalles; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ d.iddestino }}</td>
+        <td>{{ d.idservicioVehiculos }}</td>
+        <td>{{ d.ventanaHI | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ d.ventanaHF | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ d.mDistribuidos }}</td>
+        <td>{{ d.idestado }}</td>
+        <td>{{ d.idubigeo }}</td>
+        <td class="text-end">
+          <button class="btn btn-warning btn-sm me-2" (click)="abrirEditar(d)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(d.iddetalleServicio!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL -->
+<div #modal class="modal fade" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ tituloModal }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+
+        <div class="modal-body">
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Destino</label>
+              <input type="number" class="form-control" formControlName="iddestino">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Servicio Vehículo</label>
+              <select class="form-select" formControlName="idservicioVehiculos">
+                <option [value]="null">Seleccione...</option>
+                <option *ngFor="let s of servicios" [value]="s.idservicioVehiculo">
+                  Servicio {{ s.idservicioVehiculo }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ventana Inicio</label>
+              <input type="datetime-local" class="form-control" formControlName="ventanaHI">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ventana Fin</label>
+              <input type="datetime-local" class="form-control" formControlName="ventanaHF">
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Observaciones</label>
+              <textarea rows="2" class="form-control" formControlName="observaciones"></textarea>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">M³ Distribuidos</label>
+              <input type="number" step="1" class="form-control" formControlName="mDistribuidos">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estado</label>
+              <select class="form-select" formControlName="idestado">
+                <option [value]="null">Seleccione...</option>
+                <option *ngFor="let e of estados" [value]="e.idestado">
+                  {{ e.idestado }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ubigeo</label>
+              <select class="form-select" formControlName="idubigeo">
+                <option [value]="null">Seleccione...</option>
+                <option *ngFor="let u of ubigeos" [value]="u.idubigeo">
+                  {{ u.idubigeo }}
+                </option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-success">Guardar</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
